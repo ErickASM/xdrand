@@ -1,0 +1,46 @@
+import random
+
+class Personaje:
+    def __init__(self, nombre, salud, ataque):
+        self.nombre = nombre
+        self.salud = salud
+        self.ataque = ataque
+
+    def esta_vivo(self):
+        return self.salud > 0
+
+    def atacar(self, enemigo):
+        dano = random.randint(self.ataque - 5, self.ataque + 5)
+        enemigo.salud -= dano
+        print(f"⚔️ {self.nombre} ataca a {enemigo.nombre} y causa {dano} de daño.")
+
+def juego():
+    print("--- BIENVENIDO AL RPG DE CONSOLA ---")
+    nombre_jugador = input("Introduce el nombre de tu héroe: ")
+    
+    jugador = Personaje(nombre_jugador, 100, 20)
+    monstruo = Personaje("Dragón de Código", 80, 15)
+
+    print(f"\nUn {monstruo.nombre} salvaje aparece!")
+
+    while jugador.esta_vivo() and monstruo.esta_vivo():
+        print(f"\n{jugador.nombre}: {jugador.salud} HP | {monstruo.nombre}: {monstruo.salud} HP")
+        accion = input("¿Qué quieres hacer? (atacar/huir): ").lower()
+
+        if accion == "atacar":
+            jugador.atacar(monstruo)
+            if monstruo.esta_vivo():
+                monstruo.atacar(jugador)
+        elif accion == "huir":
+            print("¡Cobarde! Has huido de la batalla.")
+            break
+        else:
+            print("Acción no válida.")
+
+    if jugador.esta_vivo() and not monstruo.esta_vivo():
+        print(f"\n🏆 ¡Victoria! Has derrotado al {monstruo.nombre}.")
+    elif not jugador.esta_vivo():
+        print("\n💀 Has sido derrotado... Game Over.")
+
+if __name__ == "__main__":
+    juego()
